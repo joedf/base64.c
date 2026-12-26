@@ -273,6 +273,11 @@ int test_b64e_size() {
 
 	printf("\t%s\tideal size = %d\tactual size = %d\n", STATUS(idealsize == actualsize), idealsize, actualsize);
 
+	unsigned int large = b64e_size(2147483647u);
+	printf("\t%s\tlarge size (INT_MAX) = %u\n", STATUS(large == 2863311532u), large);
+	unsigned int over_int_max = b64e_size(2147483648u);
+	printf("\t%s\tover INT_MAX = %u\n", STATUS(over_int_max == 2863311532u), over_int_max);
+
 	return 0;
 }
 

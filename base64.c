@@ -40,12 +40,7 @@ unsigned int b64_int(unsigned int ch) {
 unsigned int b64e_size(unsigned int in_size) {
 
 	// size equals 4*floor((1/3)*(in_size+2));
-	int i, j = 0;
-	for (i=0;i<in_size;i++) {
-		if (i % 3 == 0)
-		j += 1;
-	}
-	return (4*j);
+	return ((in_size / 3) + (in_size % 3 != 0)) * 4u;
 }
 
 unsigned int b64d_size(unsigned int in_size) {
